@@ -1,0 +1,47 @@
+locals {
+  cluster = {
+    name                 = var.cluster_name
+    capacity_provider    = var.capacity_provider
+    bottlerocket_version = var.bottlerocket_version
+    architecture         = var.architecture
+    desired_capacity     = var.desired_capacity
+    min_size             = var.min_size
+    max_size             = var.max_size
+    container_insights   = var.container_insights
+    tags                 = var.tags
+  }
+
+  capacity_config = {
+    cluster_name      = var.cluster_name
+    capacity_provider = var.capacity_provider
+    desired_capacity  = var.desired_capacity
+    min_size          = var.min_size
+    max_size          = var.max_size
+  }
+
+  node_config = {
+    cluster_name         = var.cluster_name
+    bottlerocket_version = var.bottlerocket_version
+    architecture         = var.architecture
+  }
+}
+
+resource "terraform_data" "ecs_cluster" {
+  input = local.cluster
+}
+
+resource "terraform_data" "capacity_provider" {
+  input = local.capacity_config
+}
+
+resource "terraform_data" "node_group" {
+  input = local.node_config
+}
+
+resource "terraform_data" "cluster_metadata" {
+  input = {
+    cluster_name       = var.cluster_name
+    container_insights = var.container_insights
+    tags               = var.tags
+  }
+}
