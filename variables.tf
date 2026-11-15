@@ -14,8 +14,8 @@ variable "capacity_provider" {
   nullable    = false
   default     = "EC2"
   validation {
-    condition     = contains(["EC2"], var.capacity_provider)
-    error_message = "Use EC2."
+    condition     = contains(["EC2", "FARGATE", "FARGATE_SPOT"], var.capacity_provider)
+    error_message = "Use EC2, FARGATE ou FARGATE_SPOT."
   }
 }
 

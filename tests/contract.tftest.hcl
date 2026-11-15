@@ -17,3 +17,34 @@ run "invalid_cluster_name" {
   }
   expect_failures = [var.cluster_name]
 }
+
+
+run "fargate_provider" {
+  command = plan
+  variables {
+    capacity_provider = "FARGATE"
+  }
+  assert {
+    condition     = output.cluster.capacity_provider == "FARGATE"
+    error_message = "Deve aceitar FARGATE como capacity_provider."
+  }
+}
+
+run "fargate_spot_provider" {
+  command = plan
+  variables {
+    capacity_provider = "FARGATE_SPOT"
+  }
+  assert {
+    condition     = output.cluster.capacity_provider == "FARGATE_SPOT"
+    error_message = "Deve aceitar FARGATE_SPOT como capacity_provider."
+  }
+}
+
+run "invalid_capacity_provider" {
+  command = plan
+  variables {
+    capacity_provider = "EXTERNAL"
+  }
+  expect_failures = [var.capacity_provider]
+}
