@@ -46,6 +46,10 @@ variable "desired_capacity" {
   type        = number
   nullable    = false
   default     = 2
+  validation {
+    condition     = var.desired_capacity >= 0 && floor(var.desired_capacity) == var.desired_capacity
+    error_message = "desired_capacity deve ser um inteiro nao negativo."
+  }
 }
 
 variable "min_size" {
@@ -53,6 +57,10 @@ variable "min_size" {
   type        = number
   nullable    = false
   default     = 1
+  validation {
+    condition     = var.min_size >= 0 && floor(var.min_size) == var.min_size
+    error_message = "min_size deve ser um inteiro nao negativo."
+  }
 }
 
 variable "max_size" {
@@ -60,6 +68,10 @@ variable "max_size" {
   type        = number
   nullable    = false
   default     = 4
+  validation {
+    condition     = var.max_size >= 1 && floor(var.max_size) == var.max_size
+    error_message = "max_size deve ser um inteiro maior ou igual a 1."
+  }
 }
 
 variable "container_insights" {
@@ -74,4 +86,8 @@ variable "tags" {
   type        = map(string)
   nullable    = false
   default     = {}
+  validation {
+    condition     = alltrue([for k, v in var.tags : trimspace(k) != "" && v != null])
+    error_message = "Todas as chaves de tags devem ser nao vazias."
+  }
 }

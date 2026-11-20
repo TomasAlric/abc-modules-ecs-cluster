@@ -48,3 +48,28 @@ run "invalid_capacity_provider" {
   }
   expect_failures = [var.capacity_provider]
 }
+
+
+run "invalid_negative_min_size" {
+  command = plan
+  variables {
+    min_size = -1
+  }
+  expect_failures = [var.min_size]
+}
+
+run "invalid_zero_max_size" {
+  command = plan
+  variables {
+    max_size = 0
+  }
+  expect_failures = [var.max_size]
+}
+
+run "invalid_empty_tag_key" {
+  command = plan
+  variables {
+    tags = { "" = "invalid" }
+  }
+  expect_failures = [var.tags]
+}
