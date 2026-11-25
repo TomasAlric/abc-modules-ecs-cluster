@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.2.0 (2026-11-25)
+
+* Evolução das opções de arquitetura (`x86_64`, `arm64` e normalização `amd64`) e configuração de capacidade para container instances ECS.
+
 ## 6.1.1 (2026-11-20)
 
 * Corrige validação de limites inteiros de capacidade (`min_size`, `desired_capacity`, `max_size`) e chaves de tags.
