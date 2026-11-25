@@ -1,9 +1,11 @@
 locals {
+  canonical_architecture = var.architecture == "amd64" ? "x86_64" : var.architecture
+
   cluster = {
     name                 = var.cluster_name
     capacity_provider    = var.capacity_provider
     bottlerocket_version = var.bottlerocket_version
-    architecture         = var.architecture
+    architecture         = local.canonical_architecture
     desired_capacity     = var.desired_capacity
     min_size             = var.min_size
     max_size             = var.max_size
@@ -22,7 +24,7 @@ locals {
   node_config = {
     cluster_name         = var.cluster_name
     bottlerocket_version = var.bottlerocket_version
-    architecture         = var.architecture
+    architecture         = local.canonical_architecture
   }
 }
 

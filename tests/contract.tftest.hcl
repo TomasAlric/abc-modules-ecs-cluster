@@ -73,3 +73,56 @@ run "invalid_empty_tag_key" {
   }
   expect_failures = [var.tags]
 }
+
+
+run "arm64_architecture" {
+  command = plan
+  variables {
+    architecture     = "arm64"
+    desired_capacity = 3
+    min_size         = 1
+    max_size         = 6
+  }
+  assert {
+    condition     = output.cluster.architecture == "arm64" && output.node_config.architecture == "arm64" && output.capacity_config.desired_capacity == 3 && output.capacity_config.max_size == 6
+    error_message = "Deve suportar arquitetura arm64 e opcoes de capacidade."
+  }
+}
+
+run "amd64_alias_normalization" {
+  command = plan
+  variables {
+    architecture = "amd64"
+  }
+  assert {
+    condition     = output.cluster.architecture == "x86_64" && output.node_config.architecture == "x86_64"
+    error_message = "O alias amd64 deve ser normalizado para x86_64."
+  }
+}
+
+run "invalid_architecture" {
+  command = plan
+  variables {
+    architecture = "ppc64le"
+  }
+  expect_failures = [var.architecture]
+}
+
+run "custom_apply_critical_ids" {
+  command = apply
+  variables {
+    cluster_name         = "ecs-custom-apply"
+    capacity_provider    = "EC2"
+    bottlerocket_version = "1.25.0"
+    architecture         = "arm64"
+    desired_capacity     = 2
+    min_size             = 1
+    max_size             = 5
+    container_insights   = true
+    tags                 = { environment = "test", team = "containers" }
+  }
+  assert {
+    condition     = output.cluster.name == "ecs-custom-apply" && output.cluster.architecture == "arm64" && output.critical_ids.cluster_id != "" && output.critical_ids.capacity_provider_id != ""
+    error_message = "Os recursos criticos devem emitir IDs persistentes."
+  }
+}
