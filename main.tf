@@ -10,7 +10,7 @@ locals {
     min_size             = var.min_size
     max_size             = var.max_size
     container_insights   = var.container_insights
-    tags                 = var.tags
+    tags                 = { for k, v in var.tags : trimspace(k) => trimspace(v) }
   }
 
   capacity_config = {
@@ -44,6 +44,6 @@ resource "terraform_data" "cluster_metadata" {
   input = {
     cluster_name       = var.cluster_name
     container_insights = var.container_insights
-    tags               = var.tags
+    tags               = { for k, v in var.tags : trimspace(k) => trimspace(v) }
   }
 }

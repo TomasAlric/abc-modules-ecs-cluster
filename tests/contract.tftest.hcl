@@ -74,6 +74,17 @@ run "invalid_empty_tag_key" {
   expect_failures = [var.tags]
 }
 
+run "normalized_metadata_tags" {
+  command = plan
+  variables {
+    tags = { " environment " = " production " }
+  }
+  assert {
+    condition     = output.cluster.tags["environment"] == "production"
+    error_message = "As tags de metadados devem remover espacos excedentes nas chaves e valores."
+  }
+}
+
 
 run "arm64_architecture" {
   command = plan
