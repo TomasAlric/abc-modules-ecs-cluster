@@ -126,3 +126,12 @@ run "custom_apply_critical_ids" {
     error_message = "Os recursos criticos devem emitir IDs persistentes."
   }
 }
+
+
+run "invalid_trailing_hyphen" {
+  command = plan
+  variables {
+    cluster_name = "ecs-poc-"
+  }
+  expect_failures = [var.cluster_name]
+}
