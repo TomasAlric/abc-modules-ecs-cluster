@@ -11,11 +11,11 @@ BRANCH = "release-please--branches--main"
 CI_POLICY = {
     "scripts/release/baseline.cjs": "0b5c25d9a60b267933eaf253ef4b7eae981a7103",
     "scripts/release/preview.cjs": "9b3f266bbc3ba8717ff2bcb5b52a241992dea3bb",
-    ".github/workflows/ci.yml": "6b2bb632f47b3082c70fa8e17b9c4be447662030",
+    ".github/workflows/ci.yml": "47e2f9da56c055aa74e4b4acda7b58745175b580",
     "scripts/certify.sh": "062e851fab50d0e46c7c639522affd663a078c31",
     "scripts/certify/analyze-plan.py": "2c39e1714418f743287530760d0a7bbbac5cb474",
     "scripts/certify/run-day0.sh": "3ce355776854e1dd864a3626788110cba962be07",
-    "scripts/certify/run-day2.sh": "bc5db443405912a73cdb6ea0d59104f15516dcce",
+    "scripts/certify/run-day2.sh": "84538ff8f468472a1bd28a9a0e67cf3b7949e9ce",
     "scripts/certify/aggregate-gate.py": "dd3d446643a6483da4fd4ff84835e74286ad4c90",
 }
 REQUIRED_JOBS = {

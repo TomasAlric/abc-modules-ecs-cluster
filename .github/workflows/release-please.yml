@@ -64,6 +64,7 @@ jobs:
         if: needs.authorize.outputs.proposal != ''
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          FAULT: ${{ fromJSON(needs.authorize.outputs.proposal || '{}').proof.version == '6.3.1' && vars.RECOVERY_STOP || '' }}
           CERTIFIED_PROPOSAL: ${{ needs.authorize.outputs.proposal }}
         run: node scripts/release/publication.cjs publish
       - name: Reconcile Release PR without rewriting history

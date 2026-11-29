@@ -14,7 +14,7 @@ variable "capacity_provider" {
   nullable    = false
   default     = "EC2"
   validation {
-    condition     = contains(["EC2", "FARGATE", "FARGATE_SPOT"], var.capacity_provider)
+    condition     = contains(["EC2", "FARGATE", "FARGATE_SPOT"], upper(trimspace(var.capacity_provider)))
     error_message = "Use EC2, FARGATE ou FARGATE_SPOT."
   }
 }
@@ -89,5 +89,17 @@ variable "tags" {
   validation {
     condition     = alltrue([for k, v in var.tags : trimspace(k) != "" && v != null])
     error_message = "Todas as chaves de tags devem ser nao vazias."
+  }
+}
+
+
+variable "maintenance_window" {
+  description = "Janela semanal de manutencao do cluster ECS (ddd:hh:mm-ddd:hh:mm)."
+  type        = string
+  nullable    = false
+  default     = "sun:03:00-sun:04:00"
+  validation {
+    condition     = can(regex("^(mon|tue|wed|thu|fri|sat|sun):[0-2][0-9]:[0-5][0-9]-(mon|tue|wed|thu|fri|sat|sun):[0-2][0-9]:[0-5][0-9]$", var.maintenance_window))
+    error_message = "Use o formato ddd:hh:mm-ddd:hh:mm em UTC."
   }
 }

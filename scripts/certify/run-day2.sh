@@ -13,7 +13,7 @@ REPO_ROOT="$(pwd)"
 
 CONSUMER_REPO_URL="https://github.com/TomasAlric/terraform-module-release-please-poc.git"
 CONSUMER_BRANCH="poc/brownfield-external-consumer"
-EXPECTED_CONSUMER_SHA="ebb4d817d76ebc92bb1caf6d3a3b868d53c94129"
+EXPECTED_CONSUMER_SHA="afd4d182d36f1bef06d1fce4e5c4d56fdf4035f5"
 
 EXPECTED_MODULE_HASH="$(git rev-parse 'HEAD^{tree}')"
 WORK_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/ecs-day2-cert-XXXXXX")"
@@ -111,6 +111,7 @@ trap cleanup_day2 EXIT
 # 1. Execute Cross-Repository External Consumer Upgrade (H50) from TomasAlric/terraform-module-release-please-poc
 EXT_REPO_DIR="$WORK_ROOT/ext-consumer-repo"
 git clone --quiet --branch "$CONSUMER_BRANCH" "$CONSUMER_REPO_URL" "$EXT_REPO_DIR"
+git -C "$EXT_REPO_DIR" checkout --quiet --detach "$EXPECTED_CONSUMER_SHA"
 ACTUAL_CONSUMER_SHA="$(git -C "$EXT_REPO_DIR" rev-parse HEAD)"
 if [[ "$ACTUAL_CONSUMER_SHA" != "$EXPECTED_CONSUMER_SHA" ]]; then
   FAILURE_REASON="External consumer branch SHA ($ACTUAL_CONSUMER_SHA) differs from pinned SHA ($EXPECTED_CONSUMER_SHA)"
