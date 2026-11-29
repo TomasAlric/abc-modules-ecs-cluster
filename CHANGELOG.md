@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.1](https://github.com/TomasAlric/abc-modules-ecs-cluster/compare/v6.3.0...v6.3.1) (2026-11-29)
+
+
+### Correções
+
+* correct minimum capacity validation ([#14](https://github.com/TomasAlric/abc-modules-ecs-cluster/issues/14)) ([2634443](https://github.com/TomasAlric/abc-modules-ecs-cluster/commit/2634443524c24791e3e5d47047d917067de460b6))
+
 ## [6.3.0](https://github.com/TomasAlric/abc-modules-ecs-cluster/compare/v6.2.1...v6.3.0) (2026-11-29)
 
 
