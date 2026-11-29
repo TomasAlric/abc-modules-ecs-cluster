@@ -119,6 +119,25 @@ run "invalid_architecture" {
   expect_failures = [var.architecture]
 }
 
+run "custom_maintenance_window" {
+  command = plan
+  variables {
+    maintenance_window = "Thu:02:00-Thu:03:00"
+  }
+  expect_failures = [var.maintenance_window]
+}
+
+run "valid_maintenance_window" {
+  command = plan
+  variables {
+    maintenance_window = "thu:02:00-thu:03:00"
+  }
+  assert {
+    condition     = output.node_config.maintenance_window == "thu:02:00-thu:03:00"
+    error_message = "Deve propagar maintenance_window configuravel no node_config."
+  }
+}
+
 run "custom_apply_critical_ids" {
   command = apply
   variables {
