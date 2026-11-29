@@ -25,6 +25,7 @@ locals {
     cluster_name         = var.cluster_name
     bottlerocket_version = var.bottlerocket_version
     architecture         = local.canonical_architecture
+    maintenance_window   = var.maintenance_window
   }
 }
 
