@@ -49,6 +49,17 @@ run "invalid_capacity_provider" {
   expect_failures = [var.capacity_provider]
 }
 
+run "normalized_capacity_provider" {
+  command = plan
+  variables {
+    capacity_provider = " fargate "
+  }
+  assert {
+    condition     = output.cluster.capacity_provider == "FARGATE" && output.capacity_config.capacity_provider == "FARGATE"
+    error_message = "capacity_provider deve ser normalizado com trimspace e upper."
+  }
+}
+
 
 run "invalid_negative_min_size" {
   command = plan
@@ -72,6 +83,17 @@ run "invalid_empty_tag_key" {
     tags = { "" = "invalid" }
   }
   expect_failures = [var.tags]
+}
+
+run "normalized_metadata_tags" {
+  command = plan
+  variables {
+    tags = { " environment " = " production " }
+  }
+  assert {
+    condition     = output.cluster.tags["environment"] == "production"
+    error_message = "As tags de metadados devem remover espacos excedentes nas chaves e valores."
+  }
 }
 
 
@@ -106,6 +128,25 @@ run "invalid_architecture" {
     architecture = "ppc64le"
   }
   expect_failures = [var.architecture]
+}
+
+run "custom_maintenance_window" {
+  command = plan
+  variables {
+    maintenance_window = "Thu:02:00-Thu:03:00"
+  }
+  expect_failures = [var.maintenance_window]
+}
+
+run "valid_maintenance_window" {
+  command = plan
+  variables {
+    maintenance_window = "thu:02:00-thu:03:00"
+  }
+  assert {
+    condition     = output.node_config.maintenance_window == "thu:02:00-thu:03:00"
+    error_message = "Deve propagar maintenance_window configuravel no node_config."
+  }
 }
 
 run "custom_apply_critical_ids" {
