@@ -1,0 +1,4 @@
+release	Invalidate obsolete base branch evidence on open PRs	2026-11-29T22:18:52.3545666Z Refreshed preview and comment on open PR #14 -> expected v6.3.0 (stable v6.2.1)
+release	Invalidate obsolete base branch evidence on open PRs	2026-11-29T22:18:59.6454005Z Refreshed preview and comment on open PR #13 -> expected v6.3.0 (stable v6.2.1)
+release	Invalidate obsolete base branch evidence on open PRs	2026-11-29T22:19:07.2314002Z Refreshed preview and comment on open PR #12 -> expected v6.3.0 (stable v6.2.1)
+release	Invalidate obsolete base branch evidence on open PRs	2026-11-29T22:19:12.3131343Z Refreshed preview and comment on open PR #10 -> expected v6.3.0 (stable v6.2.1)

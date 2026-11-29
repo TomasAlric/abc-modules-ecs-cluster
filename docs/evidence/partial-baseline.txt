@@ -1,0 +1,2 @@
+    throw Error('Incomplete stable release: latest differs from manifest');
+Error: Incomplete stable release: latest differs from manifest

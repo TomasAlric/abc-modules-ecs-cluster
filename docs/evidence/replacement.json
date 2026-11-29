@@ -1,0 +1,47 @@
+{
+  "scenario": "controlled-replacement",
+  "stable_version": "v6.3.0",
+  "candidate_ref": "v6.3.0",
+  "release_type": "PATCH",
+  "declared_breaking": false,
+  "counts": {
+    "create": 0,
+    "update": 0,
+    "replace": 1,
+    "delete": 0,
+    "no_op": 3
+  },
+  "critical_resource_preservation": "FAIL",
+  "contract_compatibility": "FAIL",
+  "upgrade_authorization": "FAIL",
+  "resources": [
+    {
+      "address": "module.ecs_cluster.terraform_data.capacity_provider",
+      "action": "no_op",
+      "critical": true,
+      "replace_paths": []
+    },
+    {
+      "address": "module.ecs_cluster.terraform_data.cluster_metadata",
+      "action": "no_op",
+      "critical": false,
+      "replace_paths": []
+    },
+    {
+      "address": "module.ecs_cluster.terraform_data.ecs_cluster",
+      "action": "replace",
+      "critical": true,
+      "replace_paths": []
+    },
+    {
+      "address": "module.ecs_cluster.terraform_data.node_group",
+      "action": "no_op",
+      "critical": false,
+      "replace_paths": []
+    }
+  ],
+  "violations": [
+    "CRITICAL_REPLACE_BLOCKED: Critical resource 'module.ecs_cluster.terraform_data.ecs_cluster' scheduled for replacement (actions=['delete', 'create'], replace_paths=[]) in scenario 'controlled-replacement'.",
+    "CONTRACT_INVALID_TYPE: Planned output 'cluster' is not an object in scenario 'controlled-replacement'."
+  ]
+}

@@ -1,0 +1,16 @@
+tests/capacity.tftest.hcl... in progress
+  run "consumer_capacity_contract"... fail
+
+Error: Test assertion failed
+
+  on tests/capacity.tftest.hcl line 9, in run "consumer_capacity_contract":
+   9:     condition = var.desired_capacity <= var.max_size
+    ├────────────────
+    │ var.desired_capacity is 3
+    │ var.max_size is 2
+
+Desired capacity exceeds the consumer ceiling
+tests/capacity.tftest.hcl... tearing down
+tests/capacity.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.

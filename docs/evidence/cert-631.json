@@ -1,0 +1,78 @@
+{
+  "repository": "TomasAlric/abc-modules-ecs-cluster",
+  "version": "6.3.1",
+  "previous_stable_version": "6.3.0",
+  "pull_request": 19,
+  "candidate_head": "9dd3c525730c09f8f9f0167019b8fba3f3d9d777",
+  "certified_tree": "ec96ef65b0d5f41c5ba9ee1ab1dd69c8f4ad41a3",
+  "merge_commit": "afb280745bc423bc07b5032e0f936b983d430fe3",
+  "tested_merge": "0708901581cd37d2b7ed877c6e7454ac0e9cfbf4",
+  "base": "2634443524c24791e3e5d47047d917067de460b6",
+  "run_id": 46319329951,
+  "attempt": 1,
+  "job_id": 141523731800,
+  "result": "success",
+  "policy_version": 3,
+  "certified_at": "2026-11-29T22:43:52Z",
+  "release_candidate": {
+    "reference": "v6.3.1-rc.pr19.9dd3c52",
+    "commit_sha": "9dd3c525730c09f8f9f0167019b8fba3f3d9d777",
+    "tree_sha": "ec96ef65b0d5f41c5ba9ee1ab1dd69c8f4ad41a3",
+    "head_sha": "9dd3c525730c09f8f9f0167019b8fba3f3d9d777",
+    "base_sha": "2634443524c24791e3e5d47047d917067de460b6",
+    "tested_sha": "0708901581cd37d2b7ed877c6e7454ac0e9cfbf4"
+  },
+  "certification": {
+    "result": "PASS",
+    "fresh_installation": "PASS",
+    "consumer_upgrade": "PASS",
+    "terraform_contracts": "PASS",
+    "upgrade_impact_policy": "PASS",
+    "post_upgrade_idempotency": "PASS",
+    "cleanup": "PASS"
+  },
+  "upgrade_impact": {
+    "create": 0,
+    "update": 6,
+    "replace": 0,
+    "delete": 0
+  },
+  "external_consumer": {
+    "result": "PASS",
+    "consumer_repository": "TomasAlric/terraform-module-release-please-poc",
+    "consumer_branch": "poc/brownfield-external-consumer",
+    "consumer_commit_sha": "afd4d182d36f1bef06d1fce4e5c4d56fdf4035f5",
+    "module_source_repository": "https://github.com/TomasAlric/abc-modules-ecs-cluster.git",
+    "origin_ref": "v6.3.0",
+    "origin_commit_sha": "9d6ef0566767a1654d21525af9da954c41596413",
+    "origin_tree_sha": "c3245594399f60dcc387aa0a3d418da5deeffc3a",
+    "target_ref": "v6.3.1-rc.pr19.9dd3c52",
+    "target_commit_sha": "9dd3c525730c09f8f9f0167019b8fba3f3d9d777",
+    "target_tree_sha": "ec96ef65b0d5f41c5ba9ee1ab1dd69c8f4ad41a3",
+    "expected_target_tree": "ec96ef65b0d5f41c5ba9ee1ab1dd69c8f4ad41a3",
+    "same_state_lineage_preserved": true,
+    "state_lineage_sha256": "394c26a291ddb0d1bb8c28e14bdccfc44b8429bc1bd73d7f2400ee4c134271b8",
+    "serial_before": 6,
+    "serial_after": 7,
+    "critical_resource_preservation": "PASS",
+    "cluster_id_sha256": "d01d1cd851028499d4ded65efe35afe4141fda77195dc47c002169f9b2ed9110",
+    "capacity_provider_id_sha256": "f685bf0d15e69ce0cb0bce5576d8de7753f9cc4de0e90950fb9864f0212de45e",
+    "workload_marker_id_sha256": "73a5995b5bf19a776c4e8a8cdb4529db1a91aa57d90ce9d5402156d8b8aa1537",
+    "post_upgrade_idempotency": "PASS",
+    "cleanup": "PASS",
+    "failure_reason": null
+  },
+  "equivalence_fingerprint": "4512e89c2d2966a0c545879438a40f0efd05d645175787c8612dcd0ff1c8d37b",
+  "evidence_reuse": {
+    "reused": false,
+    "eligible": false,
+    "reason": "Full certification required for every candidate"
+  },
+  "publication": {
+    "release_pr": 19,
+    "published_sha": "afb280745bc423bc07b5032e0f936b983d430fe3",
+    "certified_tree": "ec96ef65b0d5f41c5ba9ee1ab1dd69c8f4ad41a3",
+    "workflow_run_id": "46319329951",
+    "policy_version": "3.0"
+  }
+}

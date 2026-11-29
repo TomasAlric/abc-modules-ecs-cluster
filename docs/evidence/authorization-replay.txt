@@ -1,0 +1,16 @@
+PASS denied cancelled Certification denied: CI identity or result mismatch
+PASS denied failed Certification denied: CI identity or result mismatch
+PASS denied other workflow Certification denied: CI identity or result mismatch
+PASS denied other head Certification denied: CI identity or result mismatch
+PASS denied other attempt Certification denied: run, attempt, policy or fresh evidence mismatch
+PASS denied missing job Certification denied: missing mandatory certification job: Terraform Contract Tests
+PASS denied incomplete evidence Certification denied: missing or ambiguous CERTIFICATION_EVIDENCE_JSON in log
+PASS denied marker outside gate Certification denied: missing or ambiguous CERTIFICATION_EVIDENCE_JSON in log
+PASS denied other metadata Certification denied: PR metadata changed
+PASS denied title fix to feat Certification denied: PR metadata changed
+PASS denied title feat to feat! Certification denied: PR metadata changed
+PASS denied body breaking change Certification denied: PR metadata changed
+PASS denied stale metadata digest Certification denied: PR metadata changed
+PASS denied stale candidate ref Certification denied: release candidate tag v6.3.0-rc.pr15.c41a2bf not found on origin
+PASS denied reused evidence Certification denied: run, attempt, policy or fresh evidence mismatch
+PASS denied unreviewed policy Certification denied: unreviewed CI policy: scripts/certify.sh
