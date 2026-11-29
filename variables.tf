@@ -58,7 +58,7 @@ variable "min_size" {
   nullable    = false
   default     = 1
   validation {
-    condition     = var.min_size >= 0 && floor(var.min_size) == var.min_size
+    condition     = var.min_size >= 0 && var.min_size <= 1000 && floor(var.min_size) == var.min_size
     error_message = "min_size deve ser um inteiro nao negativo."
   }
 }

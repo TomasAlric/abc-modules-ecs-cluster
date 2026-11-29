@@ -58,6 +58,14 @@ run "invalid_negative_min_size" {
   expect_failures = [var.min_size]
 }
 
+run "invalid_excessive_min_size" {
+  command = plan
+  variables {
+    min_size = 1001
+  }
+  expect_failures = [var.min_size]
+}
+
 run "invalid_zero_max_size" {
   command = plan
   variables {
