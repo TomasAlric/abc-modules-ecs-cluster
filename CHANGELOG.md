@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.1](https://github.com/TomasAlric/abc-modules-ecs-cluster/compare/v6.2.0...v6.2.1) (2026-11-29)
+
+
+### Correções
+
+* correct ECS capacity validation ([#8](https://github.com/TomasAlric/abc-modules-ecs-cluster/issues/8)) ([7ba3480](https://github.com/TomasAlric/abc-modules-ecs-cluster/commit/7ba3480cb69c50a9ac226f90e6fe96346b859aef))
+
 ## 6.2.0 (2026-11-25)
 
 * Evolução das opções de arquitetura (`x86_64`, `arm64` e normalização `amd64`) e configuração de capacidade para container instances ECS.
