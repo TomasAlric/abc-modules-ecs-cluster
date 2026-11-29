@@ -15,7 +15,7 @@ CI_POLICY = {
     "scripts/certify.sh": "062e851fab50d0e46c7c639522affd663a078c31",
     "scripts/certify/analyze-plan.py": "2c39e1714418f743287530760d0a7bbbac5cb474",
     "scripts/certify/run-day0.sh": "3ce355776854e1dd864a3626788110cba962be07",
-    "scripts/certify/run-day2.sh": "bc5db443405912a73cdb6ea0d59104f15516dcce",
+    "scripts/certify/run-day2.sh": "84538ff8f468472a1bd28a9a0e67cf3b7949e9ce",
     "scripts/certify/aggregate-gate.py": "dd3d446643a6483da4fd4ff84835e74286ad4c90",
 }
 REQUIRED_JOBS = {
