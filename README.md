@@ -8,3 +8,12 @@ Módulo Terraform fictício para provisionamento e governança de clusters Amazo
 - `v6.1.1`: Correção de configuração de capacidade mínima e máxima.
 - `v6.1.0`: Suporte aos provedores de capacidade `FARGATE` e `FARGATE_SPOT`.
 - `v6.0.0`: Implementação inicial do módulo ECS.
+
+
+## Upgrade de Consumidores
+
+Para atualizar consumidores existentes mantendo a mesma linhagem de state:
+
+1. Altere o parametro `?ref=` no bloco `module "ecs_cluster"` para a nova tag estavel certificada.
+2. Execute `terraform init -upgrade` e revise o `terraform plan` garantindo ausencia de `replace` nos recursos criticos.
+3. Aplique o plano (`terraform apply`) e valide idempotencia pos-upgrade (`terraform plan -detailed-exitcode`).
