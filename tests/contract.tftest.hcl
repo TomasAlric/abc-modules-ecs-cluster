@@ -49,6 +49,17 @@ run "invalid_capacity_provider" {
   expect_failures = [var.capacity_provider]
 }
 
+run "normalized_capacity_provider" {
+  command = plan
+  variables {
+    capacity_provider = " fargate "
+  }
+  assert {
+    condition     = output.cluster.capacity_provider == "FARGATE" && output.capacity_config.capacity_provider == "FARGATE"
+    error_message = "capacity_provider deve ser normalizado com trimspace e upper."
+  }
+}
+
 
 run "invalid_negative_min_size" {
   command = plan
