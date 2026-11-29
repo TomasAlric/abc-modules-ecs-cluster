@@ -1,0 +1,67 @@
+{
+  "repository": "TomasAlric/abc-modules-ecs-cluster",
+  "latest_manual_tag": "v6.2.0",
+  "latest_manual_commit": "a30aac1b5febcebeb0ab05ffd62d8baa6e7d7960",
+  "latest_manual_tree": "3a7adfcaaa14a6f8654e84715c1de0ab973cebce",
+  "latest_manual_release_id": 462682427,
+  "changelog_blob_v6_2_0": "4b70a6adf9882ed8572bf004e672ebd6dd9904d0",
+  "changelog_sha256_v6_2_0": "1c8966829ac9b70f96d209c65f8352c7f402d7acf15773a9d1a4c26a3aab7d33",
+  "historical_releases": [
+    {
+      "tag": "v6.0.0",
+      "commit_sha": "62f5d5bced3c0db5214ce223471087bdd5723423",
+      "tree_sha": "f29a97989658fae5fba2efef66195ca09700682f",
+      "changelog_blob": "255c99d31484b0e47c73871a5734b007df8ad7ab",
+      "release_id": 462682399,
+      "release_url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/releases/tag/v6.0.0",
+      "target_commitish": "main",
+      "prerelease": false,
+      "draft": false,
+      "notes": "Implementa\u00e7\u00e3o inicial do m\u00f3dulo ECS fict\u00edcio com suporte ao capacity provider EC2 e nodes Bottlerocket x86_64.",
+      "notes_sha256": "aecf43ef69d7a1b3bb80a7affade635e6119cbfc3c536603692db84a27c1c0a6",
+      "assets": []
+    },
+    {
+      "tag": "v6.1.0",
+      "commit_sha": "0cc7f8a9e153fe5583df1c5d945febaa2fa32c6b",
+      "tree_sha": "fe1d5afebcb23381d90be0818f87c405878a8cd0",
+      "changelog_blob": "f74e517633430d1a337949590d7c03aec6015032",
+      "release_id": 462682412,
+      "release_url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/releases/tag/v6.1.0",
+      "target_commitish": "main",
+      "prerelease": false,
+      "draft": false,
+      "notes": "Suporte aos provedores de capacidade FARGATE e FARGATE_SPOT.",
+      "notes_sha256": "890c538944350f7b4981f070e8d4527748e4415eb2558d149fe99c7a69a60792",
+      "assets": []
+    },
+    {
+      "tag": "v6.1.1",
+      "commit_sha": "42fe3016bed217a47aa96e09da6f024e423c0900",
+      "tree_sha": "fa3272f41baa7286cbbe5dc15dcb320b8c5b6674",
+      "changelog_blob": "a6607ab9011893ef0a805529e81aaeed9ca45d2f",
+      "release_id": 462682418,
+      "release_url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/releases/tag/v6.1.1",
+      "target_commitish": "main",
+      "prerelease": false,
+      "draft": false,
+      "notes": "Corre\u00e7\u00e3o de configura\u00e7\u00e3o de capacidade m\u00ednima e m\u00e1xima e valida\u00e7\u00e3o de chaves de tags.",
+      "notes_sha256": "00868264e4425b6c70f24b8cdbc814471bdb9c0083746e6a4d0b5ffd1999e51c",
+      "assets": []
+    },
+    {
+      "tag": "v6.2.0",
+      "commit_sha": "a30aac1b5febcebeb0ab05ffd62d8baa6e7d7960",
+      "tree_sha": "3a7adfcaaa14a6f8654e84715c1de0ab973cebce",
+      "changelog_blob": "4b70a6adf9882ed8572bf004e672ebd6dd9904d0",
+      "release_id": 462682427,
+      "release_url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/releases/tag/v6.2.0",
+      "target_commitish": "main",
+      "prerelease": false,
+      "draft": false,
+      "notes": "Evolu\u00e7\u00e3o das op\u00e7\u00f5es de arquitetura (x86_64, arm64, alias amd64) e capacidade.",
+      "notes_sha256": "d0d71e7751074763e5d2549c09f3b9f2dbe6b8ab34b5e0b5187f390edbd476c3",
+      "assets": []
+    }
+  ]
+}
