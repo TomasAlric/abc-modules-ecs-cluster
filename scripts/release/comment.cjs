@@ -154,7 +154,7 @@ function upsertComment(repo, prNumber, body) {
   }
 }
 
-function invalidateStaleOpenPrs(repo) {
+function invalidateStaleOpenPrs(repo, publicationPending = false) {
   const currentMainSha = run('git', ['rev-parse', 'HEAD']);
   run('git', ['update-ref', 'refs/remotes/origin/main', currentMainSha]);
 
@@ -177,6 +177,13 @@ function invalidateStaleOpenPrs(repo) {
 
   for (const pr of openPrs) {
     if (pr.headRefName === 'release-please--branches--main') continue;
+    const pending = reason => upsertComment(repo, pr.number,
+      [MARKER, '## Release Impact & Certification', reason, 'Certification: INVALIDATED',
+        'Overall result: PENDING_RECERTIFICATION'].join('\n\n'));
+    if (publicationPending) {
+      pending('Version preview pending until stable tag, release and certificate are reconciled.');
+      continue;
+    }
     const prDetail = JSON.parse(run('gh', ['api', `repos/${repo}/pulls/${pr.number}`]));
     const existing = commentsFor(repo, pr.number).find(botComment);
     const baseMatch = existing?.body.match(/^Base SHA:\s*([0-9a-f]{40})/m);
@@ -185,7 +192,9 @@ function invalidateStaleOpenPrs(repo) {
     // Fetch PR head & merge commit if available
     tryRun('git', ['fetch', 'origin', `+refs/pull/${pr.number}/head:refs/remotes/pull/${pr.number}/head`]);
     const fetchedMerge = tryRun('git', ['fetch', 'origin', `refs/pull/${pr.number}/merge`]);
-    const testedSha = fetchedMerge !== null ? (tryRun('git', ['rev-parse', 'FETCH_HEAD']) || pr.headRefOid) : pr.headRefOid;
+    const testedSha = fetchedMerge === null ? null : run('git', ['rev-parse', 'FETCH_HEAD']);
+    const mergeAvailable = testedSha && run('git', ['show', '-s', '--format=%P', testedSha]) ===
+      `${currentMainSha} ${pr.headRefOid}`;
 
     const previewFile = join(tmpDir, `preview-pr-${pr.number}.json`);
     const env = {
@@ -197,7 +206,7 @@ function invalidateStaleOpenPrs(repo) {
       PR_HEAD_SHA: pr.headRefOid,
       PR_BASE_SHA: recordedBase,
       PR_HEAD_REF: pr.headRefName,
-      TESTED_SHA: testedSha,
+      TESTED_SHA: mergeAvailable ? testedSha : pr.headRefOid,
     };
 
     const res = spawnSync(process.execPath, [join(__dirname, 'preview.cjs'), previewFile], {
@@ -207,11 +216,26 @@ function invalidateStaleOpenPrs(repo) {
 
     if (res.status === 0 && existsSync(previewFile)) {
       const preview = JSON.parse(readFileSync(previewFile, 'utf8'));
+      if (!mergeAvailable) {
+        pending([
+          `Current stable version: ${preview.current_stable_tag}`,
+          `Individual change: ${preview.individual_release_type}`,
+          `Pending release on main: ${preview.pending_main_tag || 'None'}`,
+          `Expected release including this PR: ${preview.expected_next_tag || 'None'}`,
+          'Base synchronization: REQUIRED. Candidate pending a current merge reference.',
+        ].join('\n\n'));
+        continue;
+      }
       // Create new candidate ref if needed (e.g., when expectedNextVersion changed from 6.2.2 -> 6.3.0 -> 6.3.1)
-      spawnSync(process.execPath, [join(__dirname, 'rc.cjs'), previewFile], {
+      const created = spawnSync(process.execPath, [join(__dirname, 'rc.cjs'), previewFile], {
         encoding: 'utf8',
         env,
       });
+      if (created.status !== 0) {
+        pending('Candidate creation failed; synchronization and recertification required.');
+        process.exitCode = 1;
+        continue;
+      }
       const updatedPreview = JSON.parse(readFileSync(previewFile, 'utf8'));
       const isStale = recordedBase !== currentMainSha || updatedPreview.base_stale;
       const statusLabel = isStale
@@ -223,6 +247,9 @@ function invalidateStaleOpenPrs(repo) {
       }
       upsertComment(repo, pr.number, body);
       console.log(`Refreshed preview and comment on open PR #${pr.number} -> expected ${updatedPreview.expected_next_tag} (stable ${updatedPreview.current_stable_tag})`);
+    } else {
+      pending('Preview reconciliation pending. Verify the published baseline and rerun reconciliation.');
+      process.exitCode = 1;
     }
   }
 }
@@ -233,6 +260,7 @@ function main() {
   const repo = process.env.GITHUB_REPOSITORY || 'TomasAlric/abc-modules-ecs-cluster';
 
   if (mode === 'completed') return reportCompleted(repo);
+  if (mode === 'publication-pending') return invalidateStaleOpenPrs(repo, true);
   if (mode === 'invalidate-stale') {
     invalidateStaleOpenPrs(repo);
     return;

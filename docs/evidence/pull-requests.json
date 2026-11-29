@@ -1,0 +1,132 @@
+[
+  {
+    "pr": 19,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/19",
+    "title": "chore(main): release 6.3.1",
+    "head": "9dd3c525730c09f8f9f0167019b8fba3f3d9d777",
+    "merged": "2026-11-29T22:44:01Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/19#issuecomment-7263896200"
+    ]
+  },
+  {
+    "pr": 18,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/18",
+    "title": "test: verify combined capacity changes in an isolated candidate",
+    "head": "67cec9207bcc4be7c93f5feae78139ca54798c99",
+    "merged": null,
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/18#issuecomment-7263894194"
+    ]
+  },
+  {
+    "pr": 17,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/17",
+    "title": "test: pin external consumer with verified cleanup on failed upgrade",
+    "head": "13fae9b38deb5b466e34034aab4326b5d0a15df5",
+    "merged": "2026-11-29T22:41:22Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/17#issuecomment-7263860026"
+    ]
+  },
+  {
+    "pr": 16,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/16",
+    "title": "ci: verify the live base of the synthetic merge",
+    "head": "12f3af722673cd41d13f2ef3154ec92817d82236",
+    "merged": "2026-11-29T22:37:21Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/16#issuecomment-7263812516"
+    ]
+  },
+  {
+    "pr": 15,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/15",
+    "title": "chore(main): release 6.3.0",
+    "head": "c41a2bf08b924666bd61e359c720aadda38905c7",
+    "merged": "2026-11-29T22:39:35Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/15#issuecomment-7263576597"
+    ]
+  },
+  {
+    "pr": 14,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/14",
+    "title": "fix: correct minimum capacity validation",
+    "head": "c2960ce1c7b034602a367d76ea720ee986d75cf8",
+    "merged": "2026-11-29T22:42:30Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/14#issuecomment-7263468829"
+    ]
+  },
+  {
+    "pr": 13,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/13",
+    "title": "docs: improve consumer upgrade instructions",
+    "head": "c01cd706f5ddce40a9f49f9396ba07c12e89e9c2",
+    "merged": "2026-11-29T22:28:10Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/13#issuecomment-7263463980"
+    ]
+  },
+  {
+    "pr": 12,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/12",
+    "title": "fix: correct metadata normalization",
+    "head": "94864781ab1ebf4f11c811e9fb38593038f9f4eb",
+    "merged": "2026-11-29T22:26:03Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/12#issuecomment-7263460877"
+    ]
+  },
+  {
+    "pr": 11,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/11",
+    "title": "feat: add configurable maintenance window",
+    "head": "685de509c116a97c27c522a231d98e304be972e5",
+    "merged": "2026-11-29T22:18:01Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/11#issuecomment-7263456817"
+    ]
+  },
+  {
+    "pr": 10,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/10",
+    "title": "fix: correct capacity provider configuration",
+    "head": "6aa21f37c089b89681de41a6b42a843ed89b19c1",
+    "merged": "2026-11-29T22:23:26Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/10#issuecomment-7263452713"
+    ]
+  },
+  {
+    "pr": 9,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/9",
+    "title": "chore(main): release 6.2.1",
+    "head": "bb3d6b7158ed920b3defe513ac275e6914290407",
+    "merged": "2026-11-29T22:03:02Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/9#issuecomment-7263343256"
+    ]
+  },
+  {
+    "pr": 8,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/8",
+    "title": "fix: correct ECS capacity validation",
+    "head": "b25f858235bab46828f21d6767ea2271dd962d41",
+    "merged": "2026-11-29T22:00:47Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/8#issuecomment-7263152549"
+    ]
+  },
+  {
+    "pr": 7,
+    "url": "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/7",
+    "title": "ci: register brownfield manual baseline inventory for v6.2.0",
+    "head": "01eba08aeb31e5803fc70a6b4ad52e948c17a79a",
+    "merged": "2026-11-29T21:45:44Z",
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/7#issuecomment-7263114556"
+    ]
+  }
+]

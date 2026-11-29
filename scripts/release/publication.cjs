@@ -48,9 +48,6 @@ async function publish(github) {
         !remote.split('\n').includes(proof.merge_commit + '\t' + ref + '^{}')) throw Error('Tag or authorization mismatch');
   };
   checkRef();
-  if (process.env.FAULT === 'after-tag') {
-    throw Error('Simulated fault injection after annotated tag creation (before GitHub Release)');
-  }
   const repo = 'repos/' + proof.repository;
   const releasePath = repo + '/releases/tags/' + tag;
   const lookup = spawnSync('gh', ['api', releasePath], { encoding: 'utf8' });
@@ -64,9 +61,6 @@ async function publish(github) {
     throw Error('Unexpected published release');
   }
   checkRef();
-  if (process.env.FAULT === 'after-release') {
-    throw Error('Simulated fault injection after GitHub Release creation (before certification.json upload)');
-  }
   const directory = mkdtempSync(join(process.env.RUNNER_TEMP, 'proof-'));
   const file = join(directory, 'certification.json');
   const expected = JSON.stringify(proof, null, 2) + '\n';

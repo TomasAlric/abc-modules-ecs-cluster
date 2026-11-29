@@ -1,0 +1,10 @@
+{
+  "repository": "TomasAlric/terraform-module-release-please-poc",
+  "main": "7ce5268ee31e7156ed5aa711074c6020aff2bbd8",
+  "refs_before_equal_after": true,
+  "refs_inventory_sha256": "2077d1e8ae512bbebfb25579b4486e2b1c12d1c102e4e37ab922fe1bdb235076",
+  "release_inventory_before_equal_after": true,
+  "release_inventory_sha256": "a27100e039c4e799aa53cc7d5b3a00ab3c90f06ac235af9d57a6bde50a694aa0",
+  "consumer_branch": "poc/brownfield-external-consumer",
+  "consumer_sha": "afd4d182d36f1bef06d1fce4e5c4d56fdf4035f5"
+}

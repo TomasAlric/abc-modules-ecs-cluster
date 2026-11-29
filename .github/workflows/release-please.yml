@@ -60,11 +60,15 @@ jobs:
           ref: ${{ github.sha }}
       - name: Install pinned Release Please library
         run: npm ci --prefix scripts/release --ignore-scripts --no-audit --no-fund
+      - name: Mark open previews pending until stable publication completes
+        if: needs.authorize.outputs.proposal != ''
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: node scripts/release/comment.cjs publication-pending
       - name: Publish certified SHA with Release Please
         if: needs.authorize.outputs.proposal != ''
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-          FAULT: ${{ fromJSON(needs.authorize.outputs.proposal || '{}').proof.version == '6.3.1' && vars.RECOVERY_STOP || '' }}
           CERTIFIED_PROPOSAL: ${{ needs.authorize.outputs.proposal }}
         run: node scripts/release/publication.cjs publish
       - name: Reconcile Release PR without rewriting history

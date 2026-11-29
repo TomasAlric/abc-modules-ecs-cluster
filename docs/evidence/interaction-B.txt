@@ -1,0 +1,6 @@
+tests/capacity.tftest.hcl... in progress
+  run "consumer_capacity_contract"... pass
+tests/capacity.tftest.hcl... tearing down
+tests/capacity.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
