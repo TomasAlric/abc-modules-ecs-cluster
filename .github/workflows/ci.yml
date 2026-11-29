@@ -28,7 +28,7 @@ jobs:
       - name: Checkout trusted main baseline
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: refs/heads/main
           fetch-depth: 0
           persist-credentials: false
       - name: Fetch PR commits as Git objects without checkout
@@ -57,6 +57,8 @@ jobs:
           PR_HEAD_REF: ${{ github.head_ref }}
           TESTED_SHA: ${{ github.sha }}
         run: |
+          export PR_BASE_SHA="$(git rev-parse "$TESTED_SHA^1")"
+          test "$(git rev-parse HEAD)" = "$PR_BASE_SHA"
           node scripts/release/preview.cjs "$RUNNER_TEMP/preview.json"
           ref="refs/tags/$(jq -r '.candidate_tag' "$RUNNER_TEMP/preview.json")"
           expected="$(jq -r '.candidate_commit_sha' "$RUNNER_TEMP/preview.json")"
