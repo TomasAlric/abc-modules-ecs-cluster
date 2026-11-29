@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: refs/heads/main
           fetch-depth: 0
           persist-credentials: false
       - run: npm ci --prefix scripts/release --ignore-scripts --no-audit --no-fund
@@ -34,6 +34,8 @@ jobs:
         run: |
           git fetch origin "refs/pull/$PR_NUMBER/merge" "refs/heads/main:refs/remotes/origin/main"
           export TESTED_SHA="$(git rev-parse FETCH_HEAD)"
+          export PR_BASE_SHA="$(git rev-parse origin/main)"
+          test "$(git rev-parse HEAD)" = "$PR_BASE_SHA"
           test "$(git show -s --format=%P "$TESTED_SHA")" = "$PR_BASE_SHA $PR_HEAD_SHA"
           node scripts/release/preview.cjs "$RUNNER_TEMP/preview.json"
           node scripts/release/rc.cjs "$RUNNER_TEMP/preview.json"
