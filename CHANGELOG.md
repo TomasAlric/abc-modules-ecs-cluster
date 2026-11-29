@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.3.0](https://github.com/TomasAlric/abc-modules-ecs-cluster/compare/v6.2.1...v6.3.0) (2026-11-29)
+
+
+### Correções
+
+* correct capacity provider configuration ([#10](https://github.com/TomasAlric/abc-modules-ecs-cluster/issues/10)) ([2937a5e](https://github.com/TomasAlric/abc-modules-ecs-cluster/commit/2937a5ed3d30b2697b7b74be0a60d4d73a5d98bc))
+
+
+### Funcionalidades
+
+* add configurable maintenance window ([#11](https://github.com/TomasAlric/abc-modules-ecs-cluster/issues/11)) ([65cf32d](https://github.com/TomasAlric/abc-modules-ecs-cluster/commit/65cf32dc21790f16a023fcfdf5f31845f2aa39c2))
+
 ## [6.2.1](https://github.com/TomasAlric/abc-modules-ecs-cluster/compare/v6.2.0...v6.2.1) (2026-11-29)
 
 
