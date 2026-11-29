@@ -15,7 +15,9 @@
     "title": "test: verify combined capacity changes in an isolated candidate",
     "head": "67cec9207bcc4be7c93f5feae78139ca54798c99",
     "merged": null,
-    "comments": []
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/18#issuecomment-7263894194"
+    ]
   },
   {
     "pr": 17,
@@ -23,7 +25,9 @@
     "title": "test: pin external consumer with verified cleanup on failed upgrade",
     "head": "13fae9b38deb5b466e34034aab4326b5d0a15df5",
     "merged": "2026-11-29T22:41:22Z",
-    "comments": []
+    "comments": [
+      "https://github.com/TomasAlric/abc-modules-ecs-cluster/pull/17#issuecomment-7263860026"
+    ]
   },
   {
     "pr": 16,
