@@ -1,0 +1,92 @@
+name: Experimental Terraform Testing
+
+on:
+  push:
+    branches: [poc/terraform-modern-testing]
+
+permissions:
+  contents: read
+
+jobs:
+  original-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        terraform: ['1.6.6', '1.17.3']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Terraform
+        env:
+          VERSION: ${{ matrix.terraform }}
+        run: bash experiments/modern-testing/ci-install-terraform.sh "$VERSION" "$RUNNER_TEMP/tf-$VERSION"
+      - name: Run unchanged module contracts in an isolated directory
+        env:
+          VERSION: ${{ matrix.terraform }}
+          CHECKPOINT_DISABLE: '1'
+          TF_IN_AUTOMATION: 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/contracts-$VERSION" "$RUNNER_TEMP/contract-evidence"
+          cp ./*.tf "$RUNNER_TEMP/contracts-$VERSION/"
+          cp -R tests "$RUNNER_TEMP/contracts-$VERSION/tests"
+          cd "$RUNNER_TEMP/contracts-$VERSION"
+          tf="$RUNNER_TEMP/tf-$VERSION/terraform"
+          "$tf" init -input=false -no-color | tee "$RUNNER_TEMP/contract-evidence/init.log"
+          if [[ "$VERSION" == "1.17.3" ]]; then
+            junit=("-junit-xml=$RUNNER_TEMP/contract-evidence/junit.xml")
+          else
+            junit=()
+          fi
+          "$tf" test -no-color "${junit[@]}" | tee "$RUNNER_TEMP/contract-evidence/test.log"
+          grep -F '18 passed, 0 failed' "$RUNNER_TEMP/contract-evidence/test.log"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        if: always()
+        with:
+          name: experimental-original-contracts-${{ matrix.terraform }}
+          path: ${{ runner.temp }}/contract-evidence/
+          retention-days: 14
+
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Terraform and verify the provider package
+        run: |
+          for version in 1.6.6 1.17.3; do
+            bash experiments/modern-testing/ci-install-terraform.sh "$version" "$RUNNER_TEMP/tf-$version"
+          done
+          mirror="$RUNNER_TEMP/provider-mirror/registry.terraform.io/hashicorp/aws"
+          mkdir -p "$mirror"
+          cd "$mirror"
+          archive=terraform-provider-aws_6.64.0_linux_amd64.zip
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://releases.hashicorp.com/terraform-provider-aws/6.64.0/$archive" -o "$archive"
+          echo "17324d4335a7a7ac01cc23eded530775606680ff53b47cb74a3cb95d1121f836  $archive" \
+            | sha256sum --check --strict
+      - name: Run fixtures with loopback-only network namespace
+        run: |
+          sudo -n unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --init-groups \
+            python3 experiments/modern-testing/run.py checks \
+              --baseline "$RUNNER_TEMP/tf-1.6.6/terraform" \
+              --modern "$RUNNER_TEMP/tf-1.17.3/terraform" \
+              --include-aws --provider-mirror "$RUNNER_TEMP/provider-mirror" \
+              --out "$RUNNER_TEMP/experimental-evidence/checks"
+      - name: Measure five samples for each scheduling scenario
+        if: always()
+        run: |
+          python3 experiments/modern-testing/run.py benchmark \
+            --baseline "$RUNNER_TEMP/tf-1.6.6/terraform" \
+            --modern "$RUNNER_TEMP/tf-1.17.3/terraform" \
+            --out "$RUNNER_TEMP/experimental-evidence/benchmark"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        if: always()
+        with:
+          name: experimental-terraform-testing
+          path: ${{ runner.temp }}/experimental-evidence/
+          retention-days: 14
