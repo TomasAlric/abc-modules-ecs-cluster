@@ -1,5 +1,17 @@
 mock_provider "aws" {
   alias = "sandbox"
+
+  mock_resource "aws_autoscaling_group" {
+    defaults = {
+      arn = "arn:aws:autoscaling:us-east-1:000000000000:autoScalingGroup:00000000-0000-0000-0000-000000000001:autoScalingGroupName/fixture-nodes"
+    }
+  }
+
+  mock_resource "aws_security_group" {
+    defaults = {
+      id = "sg-00000000000000001"
+    }
+  }
 }
 
 run "apply_isolated_overrides" {
