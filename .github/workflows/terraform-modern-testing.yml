@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   original-contracts:
     runs-on: ubuntu-latest
@@ -69,7 +73,7 @@ jobs:
             "https://releases.hashicorp.com/terraform-provider-aws/6.64.0/$archive" -o "$archive"
           echo "17324d4335a7a7ac01cc23eded530775606680ff53b47cb74a3cb95d1121f836  $archive" \
             | sha256sum --check --strict
-      - name: Run fixtures with loopback-only network namespace
+      - name: Run fixtures in an isolated network namespace
         run: |
           sudo -n unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --init-groups \
             python3 experiments/modern-testing/run.py checks \

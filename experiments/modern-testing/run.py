@@ -123,13 +123,19 @@ def verify_mock_bindings(work):
         for body in re.findall(r'(?ms)^(?:resource|data) "aws_.*?\{\n(.*?)^}', source):
             if not re.search(r"(?m)^\s*provider\s*=\s*aws\.sandbox\s*$", body):
                 raise ExperimentError(f"Missing explicit sandbox alias in {path}")
-    tests = (work / "tests/topology.tftest.hcl").read_text()
-    if resources != 8 or tests.count("providers = { aws.sandbox = aws.sandbox }") != 2:
-        raise ExperimentError("Unexpected resource or provider binding inventory in AWS fixture")
-    if tests.count('mock_provider "aws"') != 1 or re.search(r"(?m)^\s*provider\s+\"", tests):
-        raise ExperimentError("Expected only the sandbox AWS mock")
-    if not re.search(r'(?m)^\s*alias\s*=\s*"sandbox"\s*$', tests):
-        raise ExperimentError("The declared AWS mock must provide the sandbox alias")
+    if resources != 8:
+        raise ExperimentError("Unexpected resource inventory in AWS fixture")
+    tests = sorted(work.rglob("*.tftest.hcl"))
+    if [path.name for path in tests] != ["topology-overrides.tftest.hcl", "topology-plan.tftest.hcl"]:
+        raise ExperimentError("Unexpected test file inventory in AWS fixture")
+    for test in tests:
+        source = test.read_text()
+        if source.count("providers = { aws.sandbox = aws.sandbox }") != 1:
+            raise ExperimentError(f"Missing explicit mock binding in {test}")
+        if source.count('mock_provider "aws"') != 1 or re.search(r'(?m)^\s*provider\s+"', source):
+            raise ExperimentError(f"Expected only the sandbox AWS mock in {test}")
+        if not re.search(r'(?m)^\s*alias\s*=\s*"sandbox"\s*$', source):
+            raise ExperimentError(f"The declared AWS mock must provide the sandbox alias in {test}")
     if list(work.rglob("*.tf.json")) or list(work.rglob("*.tftest.json")):
         raise ExperimentError("Unexpected JSON Terraform configuration in AWS fixture")
 
